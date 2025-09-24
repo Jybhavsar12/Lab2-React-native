@@ -165,13 +165,7 @@ cd ios && pod install && cd ..
 - Environment variable configuration
 - Custom npm scripts
 
-### 3. Lab Report Requirements
-Include in your PDF submission:
-- Screenshots of your organized project structure
-- Screenshot of ESLint running successfully
-- Screenshot of Prettier formatting code
-- Screenshot of VS Code debugging session
-- Documentation of any issues encountered and solutions
+
 
 ## Dependencies
 
