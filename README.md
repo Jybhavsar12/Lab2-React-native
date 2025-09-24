@@ -1,97 +1,197 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Lab_2 - React Native Project Structure & Development Setup
 
-# Getting Started
+This is a React Native project for CPAN 213 - Cross-Platform Mobile Development, focusing on proper project organization, development tools setup, and best practices.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Project Structure
 
-## Step 1: Start Metro
+### Folder Organization
+- `src/components/` - Reusable UI components
+- `src/screens/` - Screen components  
+- `src/services/` - API and configuration services
+- `src/utils/` - Utility functions
+- `src/constants/` - App constants
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+### Complete Project Structure
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+```
+Lab_2/
+├── App.tsx                    # Main application component
+├── package.json               # Project dependencies and scripts
+├── package-lock.json          # Locked dependency versions
+├── README.md                  # Project documentation
+├── PROJECT_STRUCTURE.md       # Detailed project structure
+├── app.json                   # React Native app configuration
+├── metro.config.js            # Metro bundler configuration
+├── tsconfig.json              # TypeScript configuration
+├── babel.config.js            # Babel transpiler configuration
+├── jest.config.js             # Jest testing configuration
+├── .eslintrc.js               # ESLint configuration
+├── .prettierrc.js             # Prettier configuration
+├── .eslintignore              # ESLint ignore rules
+├── .prettierignore            # Prettier ignore rules
+├── .gitignore                 # Git ignore rules
+├── Gemfile                    # Ruby dependencies
+├── .bundle/                   # Bundle configuration
+│   └── config                 # Bundle config file
+├── .vscode/                   # VS Code configuration
+│   └── tasks.json             # VS Code tasks
+├── scripts/                   # Development scripts
+│   └── dev-setup.sh           # Development environment setup
+├── src/                       # Source code
+│   ├── components/            # Reusable UI components
+│   │   └── common/           # Shared components
+│   │       └── Header.js     # Header component
+│   ├── screens/              # Screen components
+│   │   └── Home/            # Home screen
+│   │       └── HomeScreen.js # Home screen implementation
+│   ├── services/            # API and configuration services
+│   │   └── config.js        # Application configuration
+│   ├── utils/               # Utility functions
+│   └── constants/           # App constants
+│       └── Colors.js        # Color palette and theme constants
+├── android/                   # Android-specific files
+├── ios/                       # iOS-specific files
+├── __tests__/                 # Test files
+└── node_modules/              # Dependencies (auto-generated)
+```
 
-```sh
-# Using npm
+## Getting Started
+
+> **Note**: Make sure you have completed the [React Native development environment setup](https://reactnative.dev/docs/environment-setup) before proceeding.
+
+### Step 1: Install Dependencies
+
+```bash
+npm install
+```
+
+### Step 2: Install iOS Dependencies (iOS only)
+
+```bash
+cd ios && pod install && cd ..
+```
+
+### Step 3: Start Metro
+
+```bash
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
+### Step 4: Run the Application
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
+#### For Android:
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+#### For iOS:
+```bash
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## Development Scripts
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+- `npm run dev:android` - Start development for Android
+- `npm run dev:ios` - Start development for iOS  
+- `npm run lint` - Check code quality
+- `npm run lint:fix` - Fix linting issues automatically
+- `npm run format` - Format code with Prettier
+- `npm run format:check` - Check code formatting
+- `npm run test` - Run tests
+- `npm run clean` - Clean project build artifacts
 
-## Step 3: Modify your app
+## Environment Configuration
 
-Now that you have successfully run the app, let's make changes!
+- Development: `.env.development`
+- Production: `.env.production`
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## Troubleshooting Common Issues
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+### ESLint Issues
+```bash
+# Clear ESLint cache
+npx eslint --cache --cache-location ./node_modules/.cache/.eslintcache
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+# Reset ESLint configuration
+rm -rf node_modules && npm install
+```
 
-## Congratulations! :tada:
+### VS Code Not Debugging
+1. Ensure React Native Tools extension is installed
+2. Restart VS Code
+3. Check that Metro bundler is running
+4. Verify `.vscode/launch.json` is correctly configured
 
-You've successfully run and modified your React Native App. :partying_face:
+### Metro Bundler Issues
+```bash
+# Reset Metro cache
+npx react-native start --reset-cache
 
-### Now what?
+# Clean project completely
+npx react-native-clean-project
+```
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+### Android Build Issues
+```bash
+# Clean Android build
+npm run clean:android
 
-# Troubleshooting
+# Complete reset
+rm -rf node_modules
+npm install
+npm run clean:android
+npm run android
+```
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+### iOS Build Issues
+```bash
+# Clean iOS build
+npm run clean:ios
 
-# Learn More
+# Reinstall pods
+cd ios && pod install && cd ..
+```
 
-To learn more about React Native, take a look at the following resources:
+## Lab Deliverables
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+### 1. Updated Project Structure
+- Organized `src/` folder with proper structure
+- Index files for clean imports
+- Separated concerns (components, screens, utils, etc.)
+
+### 2. Configuration Files
+- Working ESLint and Prettier setup
+- VS Code debugging configuration
+- Environment variable configuration
+- Custom npm scripts
+
+### 3. Lab Report Requirements
+Include in your PDF submission:
+- Screenshots of your organized project structure
+- Screenshot of ESLint running successfully
+- Screenshot of Prettier formatting code
+- Screenshot of VS Code debugging session
+- Documentation of any issues encountered and solutions
+
+## Dependencies
+
+### Main Dependencies
+- React Native 0.81.4
+- React 19.1.0
+- React Native Safe Area Context
+
+### Development Dependencies
+- ESLint for code linting
+- Prettier for code formatting
+- Jest for testing
+- TypeScript support
+
+
+
+---
+
+**Course**: CPAN 213 - Cross-Platform Mobile Development  
+**Lab**: Lab 2 - Project Structure & Development Setup
+**Name **: Jyot Harshakumar Bhavsar
+**Student ID**: N01738884
+**Date**: 24th September, 2025
