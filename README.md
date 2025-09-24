@@ -183,9 +183,10 @@ cd ios && pod install && cd ..
 
 
 ---
+# Lab Information
 
 **Course**: CPAN 213 - Cross-Platform Mobile Development  
-**Lab**: Lab 2 - Project Structure & Development Setup
-**Name **: Jyot Harshakumar Bhavsar
-**Student ID**: N01738884
-**Date**: 24th September, 2025
+**Lab**: Lab 2 - Project Structure & Development Setup  
+**Name**: Jyot Harshakumar Bhavsar  
+**Student ID**: N01738884  
+**Date**: September 24, 2025
